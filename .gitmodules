@@ -18,3 +18,7 @@
 	path = ctx-harness
 	url = https://github.com/Dissipation-AI/ctx-harness.git
 	branch = main
+[submodule "ctx-metrics"]
+	path = ctx-metrics
+	url = https://github.com/Dissipation-AI/ctx-metrics.git
+	branch = main
