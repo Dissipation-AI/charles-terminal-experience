@@ -21,10 +21,10 @@ ctx already implements the account half of "CTXOS" on Linux: accounts, spaces (g
 | 2026-08 | cataninator: GitHub Projects kanban shared by two people's agents, human-test PRs vs agent PRs, overnight runs | `~/Documents/cataninator` | Worked as a coordination surface; quality problems were in the code, not the board |
 | 2026-10/11 | ctx agents: Seatbelt, then agents are accounts, spaces, limits, helper, Linux CI | this repo | Merged; live on the Mac; installed on slopslinger 2026-12-13 with no agents yet |
 | 2026-12-01.. | weight-space project on slopslinger: one Claude session for weeks, DAILY.md, "I check in once or twice a day", agy audits Claude at 06:00 and 20:00 | `/mnt/fast/neural-net-gen` | Running; you asked on 12-13 whether one weeks-long session is a bad idea |
-| 2026-12-13 | agy on slopslinger: ctx install, Paperclip source checkout, branch `ctx-integration` with `ctx-execution.ts` and an antigravity adapter, all uncommitted | `/mnt/fast/paperclip` | Paperclip running from it since 12-13 with zero companies |
+| 2026-12-13 | agy on slopslinger (tmux `113`): ctx reinstalled from a modified tree (515 uncommitted lines, including the root helper), Paperclip source checkout on branch `ctx-integration` with uncommitted `ctx-execution.ts` and an antigravity adapter | `/mnt/fast/paperclip`, `~/ctx-bench/repo/ctx` | Paperclip started 2026-12-13 12:02 as a child of that agy process; zero companies, nothing run, only hourly DB backups. Reviewed in AUDIT.md: don't run it |
 | 2026-12-15 | CTXOS | `ctx-os/` | this |
 
-The pattern: nine attempts at the orchestrator in eleven months. Each one rebuilt the control plane, and none had run real work for long when the next one started. PLAN.md takes this seriously.
+Nine attempts at the orchestrator in eleven months. Hard problems take iterations, and each attempt left something: Orgestra's compartmentalization principle, agent-offices' file protocol, ctx's account model.
 
 ## What your prompts keep asking for
 
@@ -63,6 +63,31 @@ Raw extraction (not committed; it includes email-agent prompts): `/private/tmp/c
 | [Sandlock](https://arxiv.org/html/2605.26298) | Unprivileged Landlock + seccomp confinement with egress allowlists and copy-on-write commits | None | Landlock/seccomp, no users | Research prototype |
 | Alibaba agent Linux image, SUSE SLES 16 agentic framework ([overview](https://wavect.io/blog/linux-for-ai-agents/)) | Vendor "agentic OS" images | n/a | Varies | Marketing-level; no per-agent account model found |
 | [StrongDM software factory](https://simonwillison.net/2026/feb/7/software-factory/) | Agents write code; end-to-end "scenarios" kept outside the repo as a holdout the coding agents never see; twins of third-party services | Satisfaction metric over scenarios | Holdout by location | Described publicly Feb 2026; closest prior art to your blind checker |
+
+### Second pass: alternatives to Paperclip (from three directories, 2026-12-15)
+
+Read from [awesome-agent-orchestrators](https://github.com/andyrewlee/awesome-agent-orchestrators), [awesome-multi-agent-orchestrators](https://github.com/Agent-Analytics/awesome-multi-agent-orchestrators) and [openorchestrators.org](https://openorchestrators.org/). These are directory descriptions; none was installed or tried. Stars as listed by openorchestrators, undated.
+
+Closest to Paperclip (tickets + human gate + self-hosted + several harnesses):
+- [Rudder](https://github.com/Undertone0809/rudder) (Apache-2.0): goals, issues, runs, review gates, budgets, memory; Claude Code, Codex, Cursor, OpenClaw, Bash, HTTP agents. The most Paperclip-shaped.
+- [Agent Swarm](https://github.com/desplega-ai/agent-swarm) (MIT, 1.1k): Claude Code, Codex, pi-mono, Devin, Claude Managed Agents, opencode; review gates; Docker workers that run non-root without passwordless sudo; intake from Slack, email, WhatsApp.
+- [Aixle Flow](https://github.com/AixleHQ/flow) (Apache-2.0): Kanban where each card starts a durable Temporal workflow; container per step; drives Antigravity CLI among others; code only.
+- [Kraft](https://github.com/itsOmidKarami/kraft) (Apache-2.0, 16): human approves spec, plan and final review from web, phone or CLI; Antigravity supported; worktrees.
+- [Worklyn](https://github.com/worklyn-ai/worklyn) (Apache-2.0): registered worker machines, nothing merges until a person accepts (app or Telegram).
+- [SwarmClaw](https://github.com/swarmclawai/swarmclaw) (MIT, 715): ordered review/approval/verification stages that block completion; general work.
+- [Taskdesk](https://github.com/taskdeskdev/taskdesk) (MIT): decision cards on web, desktop and phone; Antigravity, OpenRouter, Ollama.
+- [Fusion](https://github.com/Runfusion/Fusion) (MIT, 1.4k): plan/review/execute gates, destructive actions always wait for a human, multi-node with Postgres.
+- [Multica](https://github.com/multica-ai/multica) (source-available, 58.2k): issue board with a review column; commercial license for hosting.
+
+Non-coding leaning: [Kortix CompanyOS](https://github.com/kortix-ai/CompanyOS) (Elastic-2.0, 20.8k; Allow/Ask/Block per connector action, a cloud computer per session), [Rakazo](https://github.com/elie222/rakazo) (Apache-2.0, 10k), [AgenticOS](https://github.com/vstorm-co/agenticos) (Apache-2.0; budgets, approval rules, audit log), [Agentlas OS](https://github.com/agentlas-ai/Agentlas-OS) (Apache-2.0, 1.4k; a separate verifier must accept each execution receipt).
+
+The two you named: [Orca](https://github.com/stablyai/orca) (MIT) is a desktop workspace for coding CLIs with worktrees and decision gates. [Herder](https://github.com/minhuw/skills) is a plugin that turns an objective into a plan graph and runs six-round implement/review loops with an independent judge, natively or on an Orca runtime. [Herd](https://pkg.go.dev/github.com/herd-os/herd) (Apache-2.0, v0.8.30 July 2026) is a different, GitHub-native one that splits a feature into tasks on self-hosted runners and opens one PR.
+
+Per-agent Unix accounts: [Coterie](https://github.com/ASIXicle/Coterie) (Apache-2.0, 0 stars, Claude Code only), [sucoder](https://github.com/ligon/sucoder) (one shared agent account), [agent-as-unix-user](https://pypi.org/project/agent-as-unix-user/), [AaaU](https://github.com/agentaau/aaau), Clay's Linux mode (each Clay user a real Linux account).
+
+Dead or gone proprietary: Crewlet, Flowise (archived Aug 2026), humanlayer (deprecated for a rebuild), Open Swarm (source removed), Vibe Kanban's company.
+
+Verdict: nothing listed beats Paperclip's breadth (adapters, budgets, approvals, routines, review stages) or maturity, and none pairs tickets with per-agent OS accounts. Worth a look if Paperclip disappoints: Agent Swarm (non-root workers and pi support) and Rudder (same shape, smaller). Ideas worth taking: Aixle Flow's durable workflow per card, Agentlas's verifier-accepts-receipt, Kortix's Allow/Ask/Block per outward action.
 
 Nothing found combines a ticket system with OS-account isolation per agent. The closest pieces are Paperclip for tickets and ctx/AaaU/Vercel for users, and the experiment below joins the first two without code.
 
