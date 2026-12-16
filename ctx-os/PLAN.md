@@ -9,6 +9,10 @@ Evidence: [RESEARCH.md](RESEARCH.md). Security findings: [AUDIT.md](AUDIT.md). R
 - Paperclip and ctx are the pairing. ctx is optional per agent: plain Unix tools can do everything it does, and ctx makes it simpler where its extras (tabs, recording, review) pay for their tokens.
 - A project manager agent may create accounts and assign work. Waiting on one thing is acceptable; idle agents cost nothing.
 - First inhabitants: the email agent and neural-net-gen, after the system runs. No pilot project yet.
+- Agents never message each other (no mail, no chat between agents; that grows as n squared and cost about $100 of Claude to learn). A ticket plus the repo, docs and internet must be enough to do the work.
+- Memory is markdown files in the repo, readable and fixable by you. No memory servers.
+- Admin runs through `sudo` rules; Paperclip uses Debian's PostgreSQL; the reinstall wipes the system disk and you move your own files to and from `/mnt/fast`.
+- The agy-written Paperclip/ctx meld is ignored.
 - The blind checker with the four fixes from draft 1: checks written before the work, blindness enforced by accounts, failures reported as behaviour, commits gated by a merger account.
 
 ## Principles
@@ -34,8 +38,8 @@ Evidence: [RESEARCH.md](RESEARCH.md). Security findings: [AUDIT.md](AUDIT.md). R
    ctx: installed for everyone, owner = chuck (human only); agents use it when its extras pay
 ```
 
-- **Paperclip knows accounts only as environments.** The agent "nng-alpha" has the environment `nng-alpha@127.0.0.1`. That's the whole coupling. No fork: per-agent accounts work on stock Paperclip (RESEARCH.md, experiment). agy gets an adapter plugin; the `antigravity-local` code agy wrote can be ported to one.
-- **SSH vs a "Unix login".** These are the same thing in the end. sshd checks the key, then forks, `setuid`s to `nng-alpha` and runs the command, just as `su` or ctx's helper would. The kernel enforces the uid afterwards either way. SSH is only the transport Paperclip already speaks. It means Paperclip holds one key per agent: Paperclip can act as any agent, but can't grant anything or become you or root. That is the right trust level for a dispatcher. Hardening: `restrict,from="127.0.0.1"` on each key, `AllowGroups ctx-agents` plus your own account in sshd.
+- **Paperclip knows accounts only as environments.** The agent "nng-alpha" has the environment `nng-alpha@127.0.0.1`. That's the whole coupling. No fork: per-agent accounts work on stock Paperclip (RESEARCH.md, experiment). agy: Paperclip 2026.1214.0 already ships `antigravity_runtime` (Google subscription or API key, set up with `paperclipai runtime setup antigravity`), so no port is needed unless it fails inside an SSH environment. Not yet tested.
+- **SSH vs a "Unix login".** These are the same thing in the end. sshd checks the key, then forks, `setuid`s to `nng-alpha` and runs the command, just as `su` or ctx's helper would. The kernel enforces the uid afterwards either way. SSH is only the transport Paperclip already speaks. It means Paperclip holds one key per agent: Paperclip can act as any agent, but can't grant anything or become you or root. That is the right trust level for a dispatcher. Hardening: `restrict,from="127.0.0.1"` on each key, `AllowGroups ctx-agents` plus your own account in sshd. The connection is loopback: it stays inside the kernel and never touches the wifi or Tailscale. An nftables rule lets only the `paperclip` uid reach port 22 on `lo`, so agents can't SSH into each other.
 - **Admin goes through `ctxos`, not through Paperclip.** Paperclip never calls ctx or sudo. To hire, a PM runs `sudo ctxos agent add nng-beta --space nng --like nng-alpha` inside its own account. ctxos checks the PM's scope, makes the account and its SSH key, registers the Paperclip environment and agent through the API with a token only root can read, and writes `/etc/ctxos/agents.d/nng-beta.toml`. Anything outside the PM's scope becomes a Paperclip approval card for you.
 - **Attenuation, the Unix way.**
   - A PM is in `ctxos-admin-nng`. Its sudo rule allows `ctxos` only for names starting `nng-`.
@@ -75,7 +79,7 @@ Evidence: [RESEARCH.md](RESEARCH.md). Security findings: [AUDIT.md](AUDIT.md). R
   - Intel I219-V ethernet (`e1000e`, currently down).
   - No desktop.
 - **Baked in:** sshd (hardened), Tailscale (joins with an auth key on first boot), nftables, NVIDIA, Debian's PostgreSQL, Node at the version Paperclip needs, Paperclip from a pinned npm release in `/opt/paperclip` running as `paperclip` with `--bind tailnet` in authenticated mode, ctx, the agent harnesses machine-wide, and `ctxos`.
-- **Before reinstalling:** `/home/chuck/autostep-workspace` has 7,726 files dated in the AutoStep window (21 GB). Back up all of `/home` to `/mnt/fast` and to a second place, verify, and keep the AutoStep folder untouched. Also save the wifi and Tailscale settings. Test the ISO in QEMU before touching the real disk (a VM only for testing the image). You have a monitor and keyboard for recovery.
+- **Before reinstalling:** you copy what you want to keep to `/mnt/fast` and back afterwards (the reinstall doubles as a cleanup). `/home/chuck/autostep-workspace` (7,726 files in the AutoStep window, 21 GB) must be among them. Test the ISO in QEMU before touching the real disk (a VM only for testing the image). You have a monitor and keyboard for recovery.
 
 ## Approval queue, checker, merge gate
 
@@ -87,11 +91,10 @@ You can't read everything they produce, so trust has to be measured and spent th
 
 1. **Audit sampling instead of review.** Read two random closed tickets a day, deeply, and nothing else. Track each agent's error rate on the sample with a confidence interval, and sample more from agents whose rate is high or unknown. This is how financial auditors trust thousands of transactions they never read.
 2. **Calibration as the trust score.** Each worker states its confidence that its ticket will pass the checker. Score it (Brier) against what the checker and your samples find. Well-calibrated agents get auto-approval below a risk threshold. Badly calibrated ones get read. You learn which agent's "done" means done.
-3. **Canary tickets.** Slip in tickets with known answers or planted bugs, indistinguishable from real ones: your kernel bug benchmark idea, run continuously. They measure honesty, sandbagging and skill on live work. They also answer the question you asked agy on 12-13, whether Claude quietly underperforms on self-improvement work: compare canaries inside neural-net-gen with canaries elsewhere.
-4. **Fork, don't hire.** A hibernated agent can be cloned. For decisions that matter, run three copies from the same snapshot on different models and act only when they agree. Disagreement is the cheapest flag you'll get. With Gemini plentiful, redundancy costs less than your attention.
-5. **Amnesia as an org design tool.** Your point about humans knowing too much goes further: every handoff can be made context-free, so the only memory the org has is what's written down. The checker's pass rate then measures how complete the documentation is. Teams can be designed by what each role must *not* know (the checker can't see the diff; the drafter can't see the inbox). Conway's law, used on purpose.
-6. **Tripwires.** Put canary tokens (fake keys, a fake `.ssh`) where no agent should look and `auditd` watches on them. Permissions say what an agent can't do; tripwires tell you what it tried. That's the cheap substitute for reading output.
-7. **Budgets as a market.** Give each PM a token budget and let it buy work from cheaper or pricier agents. Its own spend becomes the signal of how hard it thinks the work is. Mention only; probably not worth building early.
+3. **A second opinion only where the stakes earn it.** Most tickets get one worker. Tickets marked high-stakes get two or three independent attempts or reviews from different models or very different system prompts (clones of one snapshot would mostly agree with each other, which says nothing), and disagreement goes to you.
+4. **Amnesia as an org design tool.** Your point about humans knowing too much goes further: every handoff can be made context-free, so the only memory the org has is what's written down. The checker's pass rate then measures how complete the documentation is. Teams can be designed by what each role must *not* know (the checker can't see the diff; the drafter can't see the inbox). Conway's law, used on purpose.
+5. **Tripwires, from existing tools.** Decoy credentials and `auditd` watches where no agent should look, using an existing canary-token tool rather than our own. Permissions say what an agent can't do; tripwires say what it tried.
+6. **Budgets as a market.** Give each PM a token budget and let it buy work from cheaper or pricier agents. Its own spend becomes the signal of how hard it thinks the work is. Mention only; probably not worth building early.
 
 ## Phases
 
@@ -103,7 +106,4 @@ You can't read everything they produce, so trust has to be measured and spent th
 
 ## Open questions
 
-1. On CTXOS, should ctx's account commands keep their own root helper, or call `sudo ctxos` like everything else? Recommendation: sudo, so there's one admin path and one log.
-2. Paperclip's database: Debian's PostgreSQL (recommended: a separate service with its own backups) or the embedded one.
-3. Reinstall `/home` too, or keep its partition? Recommendation: back it up, then reinstall the whole system disk.
-4. The email agent leaves the Mac, which ends Proton Bridge's dependence on the Mac being awake, but its drafts-log and skills live in `/Users/email-agent` today and need moving.
+1. The email agent leaves the Mac, which ends Proton Bridge's dependence on the Mac being awake, but its drafts-log and skills live in `/Users/email-agent` today and need moving.
