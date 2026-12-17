@@ -13,6 +13,7 @@ Evidence: [RESEARCH.md](RESEARCH.md). Security findings: [AUDIT.md](AUDIT.md). R
 - Memory is markdown files in the repo, readable and fixable by you. No memory servers.
 - Admin runs through `sudo` rules; Paperclip uses Debian's PostgreSQL; the reinstall wipes the system disk and you move your own files to and from `/mnt/fast`.
 - The agy-written Paperclip/ctx meld is ignored.
+- CTXOS has no GUI. CTX.app is the Mac's terminal app and, with the web UI, the way in to CTXOS. On CTXOS, ctx is the shared control layer (server plus CLI) over tabs, recordings and accounts.
 - The blind checker with the four fixes from draft 1: checks written before the work, blindness enforced by accounts, failures reported as behaviour, commits gated by a merger account.
 
 ## Principles
