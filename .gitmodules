@@ -22,3 +22,7 @@
 	path = ctx-metrics
 	url = https://github.com/Dissipation-AI/ctx-metrics.git
 	branch = main
+[submodule "ctx-os"]
+	path = ctx-os
+	url = https://github.com/Dissipation-AI/ctx-os.git
+	branch = main
