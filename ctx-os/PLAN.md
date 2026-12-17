@@ -107,3 +107,29 @@ You can't read everything they produce, so trust has to be measured and spent th
 ## Open questions
 
 1. The email agent leaves the Mac, which ends Proton Bridge's dependence on the Mac being awake, but its drafts-log and skills live in `/Users/email-agent` today and need moving.
+
+## Example workload: reuse-first research (v1, 2026-12-15)
+
+Charles's strategy, written down as a first version to improve, and an example of the kind of work CTXOS should run.
+
+**Idea.** Input tokens are cheap and output tokens are expensive. Instead of one agent researching in series and then vibe-coding a component (or "vibe installing" it), fan out one agent per need. Each agent clones up to ~10 existing projects, reads their code (cheap input), tries the best few in a sandbox, and writes a short verdict: adopt, adapt, steal ideas or skip. Reuse amortizes the work already in those repos, and parallelism cuts wall-clock time.
+
+**What ran.** 12 Sonnet agents with one shared brief (scratchpad `research/BRIEF.md`): image building, accounts, egress, audit, sandboxes, orchestrators, merge gate, phone notifications, Paperclip plugins, GPU, mail, token sources. Code was cloned on the Mac only for reading, and run only in the shared Lima VM. Total about 1.1M subagent tokens, roughly 2 to 15 minutes per agent. Results are in RESEARCH.md.
+
+**Observed, not proven.**
+- Hands-on runs found things reading alone would likely have missed: a wildcard sudoers rule that gives root, a git setting that lets a worker overwrite main, CDN IPs leaking through a domain allowlist, Paperclip's installer refusing umask 002.
+- There was no control (one agent working in series, or vibe-coding the same parts), so the claims "cheaper" and "better" are untested.
+
+**Weaknesses seen in v1.**
+- One shared VM with 6 GB RAM: agents had to tiptoe around each other, one ran out of disk mid-build, and the orchestrator agent ran candidates one at a time.
+- Some agents ran in the same tool shell and serialized on it.
+- Reports are self-graded; "verified" claims weren't checked by a second agent.
+- Agents on the same model share blind spots; two agents gave conflicting NVIDIA driver advice, which only the synthesis step caught.
+- The brief was written by the orchestrating agent, so its framing biased every verdict.
+
+**Ideas for v2.**
+- One throwaway VM or account per agent; on CTXOS that's just an agent account with a quota.
+- A blind checker per report that re-runs its "verified" claims.
+- Mix models across agents.
+- Run a control on one topic to measure the token and quality difference.
+- Keep clones and reports in a shared space so later projects reuse them instead of re-researching.
