@@ -30,27 +30,3 @@
 	path = packages/ctxos-mailroom
 	url = https://github.com/Dissipation-AI/ctxos-mailroom.git
 	branch = main
-[submodule "packages/ctxos-claude-code"]
-	path = packages/ctxos-claude-code
-	url = https://github.com/Dissipation-AI/ctxos-claude-code.git
-	branch = main
-[submodule "packages/ctxos-agy"]
-	path = packages/ctxos-agy
-	url = https://github.com/Dissipation-AI/ctxos-agy.git
-	branch = main
-[submodule "packages/ctxos-pi"]
-	path = packages/ctxos-pi
-	url = https://github.com/Dissipation-AI/ctxos-pi.git
-	branch = main
-[submodule "packages/ctxos-bun"]
-	path = packages/ctxos-bun
-	url = https://github.com/Dissipation-AI/ctxos-bun.git
-	branch = main
-[submodule "packages/ctxos-uv"]
-	path = packages/ctxos-uv
-	url = https://github.com/Dissipation-AI/ctxos-uv.git
-	branch = main
-[submodule "packages/ctxos-rust"]
-	path = packages/ctxos-rust
-	url = https://github.com/Dissipation-AI/ctxos-rust.git
-	branch = main
