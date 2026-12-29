@@ -6,12 +6,13 @@ can understand.
 
 Everything is written in Rust.
 
-## The three projects
+## The projects
 
 | Folder      | What it is                                                                 | Spec                              |
 |-------------|----------------------------------------------------------------------------|-----------------------------------|
 | `ctx/`      | The engine: a background server that owns every shell and records every tab, plus the `ctx` CLI that humans and agents use to list, open, run commands in, read, search, reopen and close windows and tabs. Replaces tmux, and an agent's throwaway shell. | [ctx/SPEC.md](ctx/SPEC.md)         |
 | `ctx-app/`  | `CTX.app`, the native macOS window. It holds no shells; it is a viewer and keyboard for the `ctx` server. | [ctx-app/SPEC.md](ctx-app/SPEC.md) |
+| `ctx-tui/`  | `ctx-tui`, the same tabs in a terminal, for machines reached over ssh. Only a viewer, like the app. | [ctx-tui/README.md](https://github.com/Dissipation-AI/ctx-tui) |
 | `bro/`      | `bro`, autocomplete on steroids. `bro kill that ghostty process` → your next prompt is pre-filled with the command, ready to run. | [bro/SPEC.md](https://github.com/Dissipation-AI/bro/blob/main/SPEC.md)         |
 
 ```

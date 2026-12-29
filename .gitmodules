@@ -34,3 +34,7 @@
 	path = packages/ctxos-tickets
 	url = https://github.com/Dissipation-AI/ctxos-tickets.git
 	branch = main
+[submodule "ctx-tui"]
+	path = ctx-tui
+	url = https://github.com/Dissipation-AI/ctx-tui.git
+	branch = main
