@@ -21,7 +21,7 @@ It began as a terminal that uses less memory than Terminal.app or Ghostty, and t
                            │
    ────────────────────────┼──────────────── accounts, groups, ACLs (the kernel)
                            │
-        ctx-fence          │          tickets
+          fence            │          tickets
    makes accounts and      │     files under /srv/tickets, written
    sets their access       │     only by the ticket service's account
 ```
@@ -30,11 +30,14 @@ It began as a terminal that uses less memory than Terminal.app or Ghostty, and t
 
 | Folder | What it is |
 |---|---|
-| [`ctx/`](https://github.com/Dissipation-AI/ctx) | The `ctx` command and server: open, run, read, search and reopen tabs. Replaces tmux, and an agent's throwaway shell. The repo also holds `ctx-fence`, which makes agents' accounts and sets what they may reach. |
+| [`ctx/`](https://github.com/Dissipation-AI/ctx) | The `ctx` command and server: open, run, read, search and reopen tabs. Replaces tmux, and an agent's throwaway shell. |
 | [`ctx-app/`](https://github.com/Dissipation-AI/ctx-app) | CTX.app, the Mac viewer. |
 | [`ctx-tui/`](https://github.com/Dissipation-AI/ctx-tui) | The viewer for machines reached over ssh. |
+| `ctx-fence/` (private) | The `fence` command: makes agents' accounts and sets what they may reach. It works without ctx, and ctx works without it. |
+| `ctx-chat-sessions/` (private) | Keeps what was said and done in Claude Code, Codex, Antigravity and pi sessions as `.chat` files in the project's `.ctx/` folder, which git ignores. |
 | `ctx-os/` (private) | CTXOS, a Debian install image for a machine full of agents, with the tools here already set up. |
 | `packages/ctxos-tickets/` (private) | Tickets: the `ticket` command and the service that keeps the files. |
+| `packages/ticket-web/` (private) | The same tickets in a browser, for people. |
 | `packages/ctxos-mailroom/` (private) | Lets chosen agents read mail and write drafts without holding the mail password. |
 | `ctx-metrics/` (private) | Tests and benchmarks of these tools over time. |
 | [`shared/redact/`](https://github.com/Dissipation-AI/redact) | A library that removes keys and passwords from text. |
@@ -50,8 +53,8 @@ Clone with `git clone`, then `git submodule update --init` for the folders you w
 - **Credentials stay in the account that uses them**, as files only it can read. No tool here manages them.
 
 ```sh
-ctx-fence make agent "worker"                                # an account with a private home
-ctx-fence allow agent "worker" to read ~/Context/career      # an access list on that folder
+fence make agent "worker"                                    # an account with a private home
+fence allow agent "worker" to read ~/Context/career          # an access list on that folder
 ctx switch to agent "worker"                                 # a tab as that account, like su
 ```
 
@@ -69,7 +72,7 @@ ticket list
 ticket show "demo/site#12"
 ```
 
-Tickets run on CTXOS only. A web page for people to read and answer them is planned.
+Tickets run on CTXOS only. People can read and answer them in a browser with ticket-web, which changes things by running the same `ticket` command. It is reached through ssh, opens no port on the machine, and stops when nobody uses it.
 
 ## CTXOS
 
@@ -80,7 +83,7 @@ CTXOS is ordinary Debian with these tools installed and configured: an account f
 1. **One tool, one job.** Tools work together through commands, files and sockets. Use what the operating system already has before writing something new.
 2. **Commands are English sentences**, with one way to say each thing: `ctx run in "Build" "cargo test"`, `ctx read last command in "Build"`. Output is short by default, and `as json` gives it to programs.
 3. **Windows and tabs, no panes.** CTX.app can show tabs side by side, but only the app knows about that.
-4. **Every tab is saved.** Commands, output and folders are recorded as they happen. A closed tab can be read, searched and reopened, and tab numbers are never reused.
+4. **Every tab is saved.** Commands, output and folders are recorded as they happen. A closed tab can be read, searched and reopened, and tab numbers are never reused. An agent's tabs close when its session ends, and their records stay.
 5. **Agents don't have to learn ctx.** Hooks run an agent's ordinary shell commands in a ctx tab, where a person can watch them.
 6. **No backwards compatibility yet.** Everything is updated together.
 
