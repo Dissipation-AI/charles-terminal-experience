@@ -22,7 +22,7 @@ It began as a terminal that uses less memory than Terminal.app or Ghostty, and t
    ────────────────────────┼──────────────── accounts, groups, ACLs (the kernel)
                            │
           fence            │          tickets
-   makes accounts and      │     files under /srv/tickets, written
+   makes accounts and      │     files in each project, written
    sets their access       │     only by the ticket service's account
 ```
 
@@ -62,7 +62,7 @@ On a Mac, programs that need a macOS privacy permission such as Full Disk Access
 
 ## Tickets
 
-If one agent needs something from another, it files a ticket. A ticket is a folder of plain files, readable by whoever can read its project, so `ls` and `rg` work on it. Only the ticket service writes there, from its own account. It takes the author's name from the kernel, not from the text, and nothing can be edited or deleted: a wrong comment is corrected by another one, and a ticket that isn't needed is cancelled.
+If one agent needs something from another, it files a ticket. A ticket is a folder of plain files in its project's `.tickets`, readable by whoever can read its project, so `ls` and `rg` work on it. Only the ticket service writes there, from its own account. It takes the author's name from the kernel, not from the text, and nothing can be edited or deleted: a wrong comment is corrected by another one, and a ticket that isn't needed is cancelled.
 
 systemd starts an agent when a ticket needs it. The ticket service runs only while it answers a request, and an agent runs only while it has work.
 
