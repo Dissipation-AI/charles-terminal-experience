@@ -50,6 +50,7 @@ Clone with `git clone`, then `git submodule update --init` for the folders you w
 - **The owner can.** The person who owns the machine can see and use their agents' tabs, because the access list on each agent's socket names them.
 - **Agents that share an account share its tabs.** An agent you run as yourself can use your tabs. Give it an account of its own to keep it out of them.
 - **Groups are the only roles.** To give an agent a project, the GPU or mail, put it in that group. An agent allowed to make other agents can only pass on groups it is in itself.
+- **A project inside another is closed to those around it.** An agent that can read `demo/site` can't read `demo/site/tests` until it is given that too, so whoever writes the code can't see or change the tests.
 - **Credentials stay in the account that uses them**, as files only it can read. No tool here manages them.
 
 ```sh
