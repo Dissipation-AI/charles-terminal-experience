@@ -34,7 +34,6 @@ It began as a terminal that uses less memory than Terminal.app or Ghostty, and t
 | [`ctx-app/`](https://github.com/Dissipation-AI/ctx-app) | CTX.app, the Mac viewer. |
 | [`ctx-tui/`](https://github.com/Dissipation-AI/ctx-tui) | The viewer for machines reached over ssh. |
 | `ctx-fence/` (private) | The `fence` command: makes agents' accounts and sets what they may reach. It works without ctx, and ctx works without it. |
-| `ctx-chat-sessions/` (private) | Keeps what was said and done in Claude Code, Codex, Antigravity and pi sessions as `.chat` files in the project's `.ctx/` folder, which git ignores. |
 | `ctx-os/` (private) | CTXOS, a Debian install image for a machine full of agents, with the tools here already set up. |
 | `packages/ctxos-tickets/` (private) | Tickets: the `ticket` command and the service that keeps the files. |
 | `packages/ticket-web/` (private) | The same tickets in a browser, for people. |

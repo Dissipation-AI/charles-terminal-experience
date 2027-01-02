@@ -34,10 +34,6 @@
 	path = ctx-fence
 	url = https://github.com/Dissipation-AI/ctx-fence.git
 	branch = main
-[submodule "ctx-chat-sessions"]
-	path = ctx-chat-sessions
-	url = https://github.com/Dissipation-AI/ctx-chat-sessions.git
-	branch = main
 [submodule "packages/ticket-web"]
 	path = packages/ticket-web
 	url = https://github.com/Dissipation-AI/ticket-web.git
